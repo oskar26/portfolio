@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-28T11:24:38.737Z",
+ "generatedAt": "2026-12-28T16:00:45.609Z",
  "finn": {
   "repos": [
    {
@@ -142,7 +142,7 @@
  "repos": [
   {
    "name": "FinnOS",
-   "description": "FinnOS — a desktop Linux OS with its own UEFI bootloader (finn-boot), Qt 6 Wayland compositor (finn-comp), C++20/QML FinnUI & FinnSDK, adaptive desktop shell, offline Recovery Mode, A/B OTA updates…",
+   "description": "FinnOS — a desktop Linux OS with its own UEFI bootloader (finn-boot), Qt 6 Wayland compositor (finn-comp), C++20/QML FinnUI & FinnSDK, adaptive desktop shell, offline Recovery Mode, A/B OTA updates, 11 native apps, and Linux/Windows/macOS/OpenHarmony/Android compatibility.",
    "language": "C++",
    "pushed": "2026-12-24T22:53:42Z",
    "fork": true
@@ -191,7 +191,7 @@
   },
   {
    "name": "FFToolbox",
-   "description": "fftoolbox_pro — interactive terminal video toolkit built with Rich. Browse files, pick smart presets (WhatsApp, Resolve cleanup, Archive, Web), set target size or percent, two-pass encoding, hardwa…",
+   "description": "fftoolbox_pro — interactive terminal video toolkit built with Rich. Browse files, pick smart presets (WhatsApp, Resolve cleanup, Archive, Web), set target size or percent, two-pass encoding, hardware accel, batch mode, and real-time progress with previews.",
    "language": "Python",
    "pushed": "2026-03-14T15:08:08Z",
    "fork": false
