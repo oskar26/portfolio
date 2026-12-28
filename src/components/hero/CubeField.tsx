@@ -88,7 +88,7 @@ export function CubeField() {
         const { lo, hi, f } = roll.current;
         scene.current.blend(MODES[lo], MODES[hi], f);
         sync();
-      } catch {
+      } catch (error) {
         setFailed(true);
       }
     });
@@ -175,7 +175,7 @@ export function CubeField() {
           ref={stage}
           className="relative h-[268px] w-full cursor-grab touch-pan-y select-none active:cursor-grabbing sm:h-[clamp(360px,52svh,560px)]"
           role="img"
-          aria-label={`${live.contributions} cubes, one for every contribution, arranged as: ${LABELS[active]}. Drag sideways to turn them, press and hold to collect them.`}
+          aria-label={`Cubes built from ${live.contributions} contributions, arranged as: ${LABELS[active]}. Drag sideways to turn them, press and hold to collect them.`}
           onPointerDown={() => (auto.current = false)}
         >
           {failed && <p className="display flex h-full items-center justify-center">Oskar</p>}

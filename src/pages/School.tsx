@@ -1,6 +1,7 @@
 import { useState, type MouseEvent } from "react";
 import { ArrowOut, GitHubIcon } from "../components/Icons";
 import { Img } from "../components/Img";
+import { Half } from "../components/Logo";
 import { Lightbox, type LightItem } from "../components/Lightbox";
 import { Tr } from "../components/Tr";
 import { links, sectionName, shot, translate } from "../data/content";
@@ -105,39 +106,41 @@ export function School() {
     <>
       <div className="wrap pt-6 md:pt-12">
         <h1 className="display">School</h1>
-        <p className="lead mt-2 text-ink-2">Two things I do for my school.</p>
+        <p className="lead mt-2 text-ink-2">My school paper and the tutoring exchange I built.</p>
       </div>
 
-      <section id="vox" data-logo="#7A2E8C" className="on-dark mt-6 bg-vox text-white md:mt-14" aria-labelledby="vox-title">
+      <section id="vox" className="on-dark mt-6 bg-vox text-white md:mt-14" aria-labelledby="vox-title">
         <div className="wrap section">
           <FrontPage />
 
-          <div className="mt-14 grid gap-5 md:mt-20 lg:grid-cols-[5fr_7fr] lg:items-center lg:gap-14">
-            <div>
+          <div className="mt-14 md:mt-20">
+            <div className="grid gap-3 lg:grid-cols-[5fr_7fr] lg:gap-14">
               <h3 className="subtitle">Pica, a writing app for the newsroom</h3>
-              <p className="mt-2 text-vox-2">A desktop app so our team can write for WordPress. Written in Rust, runs on FinnOS. Still in the works.</p>
+              <div>
+              <p className="lead text-vox-2">A desktop app so our team can write for WordPress. Written in Rust, runs on FinnOS. Still in the works.</p>
               <a href={links.pica} target="_blank" rel="noreferrer" className="pill mt-5 border border-white/25 hover:border-white">
                 <GitHubIcon className="size-4" />
                 Pica on GitHub
                 <ArrowOut />
               </a>
+              </div>
             </div>
-            {screen(0)}
+            <div className="mt-6">{screen(0)}</div>
           </div>
         </div>
       </section>
 
-      <section id="nachhilfe" data-logo="#8F6A00" className="bg-nach text-nach-ink" aria-labelledby="nach-title">
+      <section id="nachhilfe" className="bg-nach text-nach-ink" aria-labelledby="nach-title">
         <div className="wrap section">
           <div className="grid gap-4 lg:grid-cols-[5fr_7fr] lg:gap-14">
-            <h2 id="nach-title" className="title">
-              <Tr de="Nachhilfebörse" en="Tutoring exchange" />
-            </h2>
             <div>
-              <p className="lead">
-                Students help students, with no commercial platform in between. Run by the student council, accounts checked in person.{" "}
-                <span className="whitespace-nowrap">Pre-release</span>, heading for 1.0.
-              </p>
+              <Half />
+              <h2 id="nach-title" className="title">
+                <Tr de="Nachhilfebörse" en="Tutoring exchange" />
+              </h2>
+            </div>
+            <div>
+              <p className="lead">Students tutoring students, run by our student council. Every account is checked in person.</p>
               <p className="mt-3 text-sm font-semibold text-nach-2">TypeScript · PHP · hosted in Germany</p>
               <div className="mt-4 flex flex-wrap gap-3">
                 <a href={links.nach} target="_blank" rel="noreferrer" className="pill bg-nach-ink text-white hover:bg-white hover:text-nach-ink">

@@ -24,28 +24,6 @@ export function useSeen<T extends Element>(threshold = 0.35): [RefObject<T | nul
   return [ref, seen];
 }
 
-/** 0 → 1 once `run` turns true. Jumps straight to 1 with reduced motion. */
-export function useProgress(run: boolean, duration: number) {
-  const [t, setT] = useState(0);
-  useEffect(() => {
-    if (!run) return;
-    if (reducedMotion()) {
-      setT(1);
-      return;
-    }
-    let raf = 0;
-    const start = performance.now();
-    const tick = (now: number) => {
-      const x = Math.min(1, (now - start) / duration);
-      setT(1 - Math.pow(1 - x, 3));
-      if (x < 1) raf = requestAnimationFrame(tick);
-    };
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
-  }, [run, duration]);
-  return t;
-}
-
 /** Image that fades in once loaded. Keeps its own aspect ratio through width and height. */
 export function useLoaded() {
   const [loaded, setLoaded] = useState(false);

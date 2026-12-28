@@ -1,4 +1,5 @@
-import { bitmapWord, pixelRing, solve, type Place } from "./letters";
+import { bitmapWord, solve, type Place } from "./letters";
+import { logoCells } from "./logoCells";
 
 export type Cube = { day: number; k: number; finn: boolean };
 
@@ -15,6 +16,10 @@ export type Layout = {
   frame?: Place[];
   /** Camera: how far each cube travels when the shutter closes */
   travel?: { x: number; y: number }[];
+  /** How deep a block is, in cube edges */
+  depth?: number;
+  /** 0 for cubes that are hidden inside another one */
+  show?: number[];
   /** Name: which half of the O a cube belongs to, 1 is the upper one */
   half?: number[];
 };
@@ -38,23 +43,29 @@ const counts = (cubes: Cube[]) => {
   return { finn, other: cubes.length - finn };
 };
 
-/* ---------- Name: the logo in pixel art. The blue half of the O carries every FinnOS commit ---------- */
+/* ---------- Name: the logo itself. The blue half of the O carries FinnOS commits ---------- */
 
 export function nameLayout(cubes: Cube[]): Layout {
   const { finn, other } = counts(cubes);
-  // The logo: a pixel O, its blue upper half carrying every FinnOS commit, then "skar"
-  const outer = 8;
-  const centre = outer + 0.5;
-  const ring = pixelRing(outer, 2.4);
-  const upper = ring.map((p) => ({ ...p, x: p.x + outer, y: centre + p.y }));
-  const lower = ring.map((p) => ({ ...p, x: p.x + outer, y: centre - p.y }));
-  const rest = bitmapWord("skar", 2).places.map((p) => ({ ...p, x: p.x + outer * 2 + 2, y: p.y + 2 }));
-
-  const others = [...lower.map((p) => ({ p, half: -1 })), ...rest.map((p) => ({ p, half: 0 }))].sort((a, b) => byX(a.p, b.p));
-  const blue = stack([...upper].sort(byX), finn);
+  const cells = logoCells(finn, other);
+  const upper = cells.filter((c) => c.half === 1).sort((a, b) => a.x - b.x || b.y - a.y);
+  const rest = cells.filter((c) => c.half !== 1).sort((a, b) => a.x - b.x || b.y - a.y);
+  // Each block stands for one or more contributions. The ones without a block of their own sit
+  // inside their neighbour and show up again when the cubes are pressed together
+  let f = 0;
   let o = 0;
-  const half = cubes.map((c) => (c.finn ? 1 : others[o++ % others.length].half));
-  return { places: deal(cubes, blue, stack(others.map((e) => e.p), other)), tilt: 0.26, yaw: 0, size: 0.88, level: 0.93, half };
+  const show: number[] = [];
+  const half: number[] = [];
+  const places = cubes.map((c) => {
+    const list = c.finn ? upper : rest;
+    const n = c.finn ? finn : other;
+    const i = c.finn ? f++ : o++;
+    const at = Math.floor((i * list.length) / n);
+    show.push(i === 0 || at !== Math.floor(((i - 1) * list.length) / n) ? 1 : 0);
+    half.push(list[at].half);
+    return { x: list[at].x, y: list[at].y, z: 0, a: 0 };
+  });
+  return { places, tilt: 0.34, yaw: 0, size: 0.9, level: 0.93, depth: 2.2, show, half };
 }
 
 /* ---------- Year: one stack per day, seen from above ---------- */

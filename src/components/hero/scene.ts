@@ -15,6 +15,9 @@ type Formation = {
   z: Float32Array;
   a: Float32Array;
   size: number;
+  /** Depth of a block in edges, and which cubes are visible */
+  depth: number;
+  show: Float32Array;
   rgb: Float32Array;
   /** 0 to 1 from left to right, decides when a cube takes off */
   nx: Float32Array;
@@ -29,7 +32,8 @@ type Formation = {
 };
 
 const BLUE = new THREE.Color("#4462FF");
-const INK = new THREE.Color("#444b66");
+const INK = new THREE.Color("#2b2e3c");
+const INK_SOFT = new THREE.Color("#444b66");
 const PALE = new THREE.Color("#c9d1e4");
 const TILE = new THREE.Color("#d3dae9");
 const HOT = new THREE.Color("#8fa0ff");
@@ -98,8 +102,8 @@ export function createScene(stage: HTMLElement, first: Day[], names: (index: num
   mesh.frustumCulled = false;
   board.add(mesh);
 
-  const floor = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.ShadowMaterial({ color: 0x1b2450, opacity: 0.2 }));
-  (floor.material as THREE.ShadowMaterial).opacity = 0.34;
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.ShadowMaterial({ color: 0x1b2450 }));
+  (floor.material as THREE.ShadowMaterial).opacity = 0.1;
   floor.receiveShadow = true;
   board.add(floor);
 
@@ -120,6 +124,7 @@ export function createScene(stage: HTMLElement, first: Day[], names: (index: num
   const [ang, size, tum, vt, born, lift, vary, jitter] = [f32(), f32(), f32(), f32(), f32(), f32(), f32(), f32()];
   const rgb = new Float32Array(MAX * 3);
   const screen = new Float32Array(MAX * 3);
+  const [deep, seen] = [f32(), f32()];
   const axis = new Uint8Array(MAX);
   const slot = new Uint8Array(MAX);
   const held = new Uint8Array(MAX);
@@ -182,18 +187,19 @@ export function createScene(stage: HTMLElement, first: Day[], names: (index: num
     const oy = -(-mx * sy + my * cy) * unit;
     const f: Formation = {
       x: f32(), y: f32(), z: f32(), a: f32(), nx: f32(), rgb: new Float32Array(MAX * 3),
-      size: layout.size * unit, tilt, yaw, unit, level: layout.level, ox, oy, layout,
+      size: layout.size * unit, depth: layout.depth ?? 1, show: f32(), tilt, yaw, unit, level: layout.level, ox, oy, layout,
     };
     let [a, b] = [Infinity, -Infinity];
     places.forEach((p, i) => {
       f.x[i] = p.x * unit + ox;
       f.y[i] = p.y * unit + oy;
-      f.z[i] = (layout.size / 2 + p.z * layout.level) * unit;
+      f.z[i] = ((layout.size * (layout.depth ?? 1)) / 2 + p.z * layout.level) * unit;
+      f.show[i] = layout.show?.[i] ?? 1;
       f.a[i] = p.a;
       a = Math.min(a, f.x[i]);
       b = Math.max(b, f.x[i]);
-      const base = items[i].finn ? BLUE : mode === "finnos" ? PALE : INK;
-      const shade = 0.93 + jitter[i] * 0.14;
+      const base = items[i].finn ? BLUE : mode === "finnos" ? PALE : mode === "name" ? INK : INK_SOFT;
+      const shade = mode === "name" ? 0.98 + jitter[i] * 0.04 : 0.93 + jitter[i] * 0.14;
       f.rgb[i * 3] = Math.min(1, base.r * shade);
       f.rgb[i * 3 + 1] = Math.min(1, base.g * shade);
       f.rgb[i * 3 + 2] = Math.min(1, base.b * shade);
@@ -314,6 +320,7 @@ export function createScene(stage: HTMLElement, first: Day[], names: (index: num
     for (let i = 0; i < count; i++) {
       const f = formation(MODES[slot[i]]);
       [px[i], py[i], pz[i], ang[i], size[i], born[i]] = [f.x[i], f.y[i], f.z[i], f.a[i], f.size, 0];
+      [deep[i], seen[i]] = [f.depth, f.show[i]];
       for (let c = 0; c < 3; c++) rgb[i * 3 + c] = f.rgb[i * 3 + c];
     }
     const f = formation(front);
@@ -469,6 +476,9 @@ export function createScene(stage: HTMLElement, first: Day[], names: (index: num
         vt[i] += (-58 * tum[i] - 13 * vt[i]) * dt;
         tum[i] += vt[i] * dt;
         size[i] += (f.size - size[i]) * (1 - Math.exp(-dt * 9));
+        deep[i] += (f.depth - deep[i]) * (1 - Math.exp(-dt * 9));
+        // Cubes pressed together all show, the hidden ones fade back in at their place
+        seen[i] += ((held[i] ? 1 : f.show[i]) - seen[i]) * (1 - Math.exp(-dt * (held[i] ? 20 : far < f.unit ? 14 : 3)));
       }
 
       let [rx, ry, rz] = [px[i], py[i], pz[i]];
@@ -484,7 +494,6 @@ export function createScene(stage: HTMLElement, first: Day[], names: (index: num
           }
         }
         if (split && slot[i] === 0 && f.layout.half) ry += f.layout.half[i] * f.unit * 1.7 * split;
-        if (front !== "year" && !held[i]) rz += f.unit * 0.1 * calm * (1 + Math.sin(t * 1.5 - rx * (6 / width) + ry * (3 / height)));
       }
 
       const glassy = shut && slot[i] === 3 && items[i].finn ? iris : 1;
@@ -492,7 +501,9 @@ export function createScene(stage: HTMLElement, first: Day[], names: (index: num
       const [s2, c2] = [Math.sin(tum[i] / 2), Math.cos(tum[i] / 2)];
       if (axis[i]) Q.set(-s1 * s2, c1 * s2, s1 * c2, c1 * c2);
       else Q.set(c1 * s2, s1 * s2, s1 * c2, c1 * c2);
-      M.compose(V.set(rx, ry, rz), Q, S.setScalar(size[i] * glassy * (1 + (i === picked ? lift[i] * 0.45 : 0))));
+      const edge = size[i] * glassy * (1 + (i === picked ? lift[i] * 0.45 : 0)) * (seen[i] < 0.02 ? 0 : seen[i]);
+      // In a ball every cube is a cube again
+      M.compose(V.set(rx, ry, rz), Q, S.set(edge, edge, edge * (held[i] ? 1 : deep[i])));
       mesh.setMatrixAt(i, M);
       V.applyQuaternion(board.quaternion);
       screen[i3] = V.x;
@@ -579,7 +590,7 @@ export function createScene(stage: HTMLElement, first: Day[], names: (index: num
     let depth = -Infinity;
     const r = Math.max(11, formation(front).unit * 0.75);
     for (let i = 0; i < count; i++)
-      if (screen[i * 3 + 2] > depth && Math.hypot(screen[i * 3] - x, screen[i * 3 + 1] - y) < r) [best, depth] = [i, screen[i * 3 + 2]];
+      if (seen[i] > 0.5 && screen[i * 3 + 2] > depth && Math.hypot(screen[i * 3] - x, screen[i * 3 + 1] - y) < r) [best, depth] = [i, screen[i * 3 + 2]];
     return best;
   }
 
@@ -721,6 +732,8 @@ export function createScene(stage: HTMLElement, first: Day[], names: (index: num
       vz[i] = -220;
       ang[i] = f.a[i];
       size[i] = f.size;
+      deep[i] = f.depth;
+      seen[i] = f.show[i];
       tum[i] = HALF_PI * 2 * (jitter[i] > 0.5 ? 1 : -1);
       axis[i] = vary[i] > 1 ? 1 : 0;
       for (let c = 0; c < 3; c++) rgb[i * 3 + c] = f.rgb[i * 3 + c];

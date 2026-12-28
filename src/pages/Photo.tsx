@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Img } from "../components/Img";
 import { Lightbox, type LightItem } from "../components/Lightbox";
 import { ArrowRight } from "../components/Icons";
-import { Medal } from "../components/Medal";
+import { Award, Half } from "../components/Logo";
 import { Tr } from "../components/Tr";
 import { allPhotos, otherSeries, photo, selfPortraits, shot, type Photo, type Series } from "../data/content";
 
@@ -48,8 +48,6 @@ const number = (p: Photo) => {
   return i < 0 ? "" : `${i + 1}/${selfPortraits.photos.length}`;
 };
 const items: LightItem[] = allPhotos.map((p) => ({ src: photo(p.file), alt: p.alt, w: p.w, h: p.h, title: `${number(p)} ${p.de}`.trim(), sub: p.en }));
-const words = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"];
-
 export function PhotoPage() {
   const [open, setOpen] = useState<number | null>(null);
   const [origin, setOrigin] = useState<DOMRect | null>(null);
@@ -94,19 +92,17 @@ export function PhotoPage() {
       <div className="wrap pt-6 md:pt-12" ref={ref}>
         <h1 className="display">Photo &amp; Film</h1>
         <p className="lead mt-2 text-ink-2">People, protests and everyday life in Cologne.</p>
-        <p className="lead mt-1 text-ink-2">
-          I submitted all {words[allPhotos.length] ?? allPhotos.length} photos to the junge Welt photo competition 2026.
-        </p>
       </div>
 
       <section className="wrap mt-8 md:mt-14" aria-labelledby="award-title">
         <div className="mb-6 flex items-center gap-5 md:gap-6">
-          <Medal className="h-28 md:h-32" />
+          <Award className="h-24 md:h-28" />
           <div>
             <h2 id="award-title" className="title">
               <Tr de={selfPortraits.de} en={selfPortraits.en} />
             </h2>
-            <p className="mt-1.5 leading-snug font-semibold text-bronze">Third place, junge Welt photo competition 2026</p>
+            <p className="mt-1.5 leading-snug font-semibold text-blue">Third place, junge Welt 2026</p>
+            <p className="mt-0.5 leading-snug text-ink-2">Twelve photos entered.</p>
           </div>
         </div>
         {series(selfPortraits)}
@@ -114,6 +110,7 @@ export function PhotoPage() {
 
       {otherSeries.map((s) => (
         <section key={s.id} className="wrap mt-12 md:mt-16" aria-label={s.en}>
+          <Half className="text-blue" />
           <h2 className="title mb-4">
             <Tr de={s.de} en={s.en} />
           </h2>
@@ -121,15 +118,16 @@ export function PhotoPage() {
         </section>
       ))}
 
-      <section className="on-dark mt-12 bg-cam text-white md:mt-20" aria-labelledby="film-title">
+      <section className="on-dark mt-12 bg-ink text-white md:mt-20" aria-labelledby="film-title">
         <div className="wrap section grid gap-6 md:grid-cols-[5fr_7fr] md:items-center md:gap-12">
           <div>
+            <Half className="text-blue" />
             <h2 id="film-title" className="title">
               Film
             </h2>
-            <p className="mt-2 text-cam-2">I build my own tools for it.</p>
+            <p className="mt-2 text-blue-soft">I build my own tools for it.</p>
             <div className="mt-5 flex flex-wrap gap-3">
-              <a href="#/code/procam" className="pill bg-white text-cam hover:bg-cam-red">
+              <a href="#/code/procam" className="pill bg-paper text-ink hover:bg-pale">
                 ProCam <ArrowRight />
               </a>
               <a href="#/code/fftoolbox" className="pill border border-white/25 hover:border-white">

@@ -1,9 +1,10 @@
-import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { links } from "../data/content";
+import { useSeen } from "../lib/motion";
 import type { Page } from "../lib/router";
 import { cn } from "../utils/cn";
 import { GitHubIcon, XIcon } from "./Icons";
-import { Logo } from "./Logo";
+import { Logo, Mark } from "./Logo";
 
 const nav: { page: Page; label: string }[] = [
   { page: "code", label: "Code" },
@@ -11,8 +12,8 @@ const nav: { page: Page; label: string }[] = [
   { page: "school", label: "School" },
 ];
 
-function Social({ className }: { className?: string }) {
-  const item = "press grid size-11 place-items-center rounded-full text-ink hover:bg-surface";
+function Social({ className, tone = "text-ink hover:bg-surface" }: { className?: string; tone?: string }) {
+  const item = cn("press grid size-11 place-items-center rounded-full", tone);
   return (
     <div className={cn("flex", className)}>
       <a className={item} href={links.github} target="_blank" rel="noreferrer" aria-label="Oskar on GitHub">
@@ -25,7 +26,7 @@ function Social({ className }: { className?: string }) {
   );
 }
 
-export function Header({ page, logoColor }: { page: Page; logoColor: string }) {
+export function Header({ page }: { page: Page }) {
   const navRef = useRef<HTMLElement>(null);
   const [bar, setBar] = useState<{ left: number; width: number } | null>(null);
   const [scrolled, setScrolled] = useState(false);
@@ -57,7 +58,7 @@ export function Header({ page, logoColor }: { page: Page; logoColor: string }) {
   }, []);
 
   return (
-    <header className="site-header h-14" data-scrolled={scrolled || undefined} style={{ "--o-top": logoColor } as CSSProperties}>
+    <header className="site-header h-14" data-scrolled={scrolled || undefined}>
       <div className="wrap flex h-full items-center gap-3 sm:gap-5 md:gap-8">
         <a
           href="#/"
@@ -90,18 +91,28 @@ export function Header({ page, logoColor }: { page: Page; logoColor: string }) {
   );
 }
 
+/** Blue ground, the big O cut off by the right edge. Its halves part once when it comes into view. */
 export function Footer() {
+  const [ref, seen] = useSeen<HTMLElement>(0.5);
+  const social = "text-white hover:bg-white/15";
   return (
-    <footer className="border-t border-rule">
-      <div className="wrap flex flex-col gap-3 py-8 md:flex-row md:items-end md:justify-between md:py-14">
+    <footer ref={ref} className="on-blue relative overflow-hidden bg-blue text-white">
+      <Mark
+        top="#B5C0FF"
+        bottom="#FBFCFF"
+        className={cn("big-mark pointer-events-none absolute -right-16 -bottom-24 h-64 w-auto md:-right-24 md:-bottom-32 md:h-[30rem]", seen && "part")}
+      />
+      <div className="wrap relative flex min-h-[20rem] flex-col justify-between gap-12 py-10 md:min-h-[26rem] md:py-16">
         <div>
-          <div className="flex items-start justify-between gap-4">
-            <p className="title">Say hi.</p>
-            <Social className="-mt-2 -mr-2.5 flex sm:hidden" />
-          </div>
-          <p className="mt-2 text-ink-2">Message me on X.</p>
+          <p className="huge">Say hi.</p>
+          <p className="mt-3 text-[1.0625rem]">
+            <a className="link font-semibold" href={links.x} target="_blank" rel="noreferrer">
+              Message me on X
+            </a>
+          </p>
+          <Social className="-ml-2.5 mt-3" tone={social} />
         </div>
-        <p className="text-sm text-ink-2">
+        <p className="max-w-[55%] text-sm">
           Made in Cologne. Set in{" "}
           <a className="link" href="https://allo.joshpuckett.me/" target="_blank" rel="noreferrer">
             Allo

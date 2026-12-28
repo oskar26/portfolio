@@ -118,5 +118,7 @@ export const repoNotes: Record<string, string> = {
   pica: "Writing app for editorial teams on FinnOS",
   FFToolbox: "FFmpeg toolkit for the terminal",
 };
+/** Repositories whose address is not their name. */
+export const repoNames: Record<string, string> = { "nachhilfeb-rse": "Nachhilfebörse" };
 /** Public repositories that are not listed on this site. */
 export const hiddenRepos = ["FinnOS", "ikarus-bleibt-zivil"];

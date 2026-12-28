@@ -50,19 +50,6 @@ export function bitmapWord(text: string, scale = 1) {
   return { places, w: pen - gap };
 }
 
-/** The upper half of the logo's O, as pixels on the same integer grid. Mirror it for the lower half. */
-export function pixelRing(outer: number, thickness: number): Place[] {
-  const inner = outer - thickness;
-  const span = Math.ceil(outer);
-  const out: Place[] = [];
-  for (let y = span; y >= 0; y--)
-    for (let x = -span; x <= span; x++) {
-      const r = Math.hypot(x, y);
-      if (r <= outer + 0.35 && r >= inner - 0.35) out.push({ x, y, z: 0, a: 0 });
-    }
-  return out;
-}
-
 /** Largest size whose cube count still fits into n. */
 export function solve(count: (size: number) => number, n: number, low: number, high: number) {
   let top = low * 1.4;

@@ -2,30 +2,33 @@ import { CubeField } from "../components/hero/CubeField";
 import { ArrowRight } from "../components/Icons";
 import { Img } from "../components/Img";
 import { Tr } from "../components/Tr";
-import { Medal } from "../components/Medal";
+import { Award, Half, Wave } from "../components/Logo";
 import { icon, photo, selfPortraits, shot } from "../data/content";
 import { ago, formatSince, num } from "../lib/format";
 import { finnName, useLive } from "../lib/live";
-import { useProgress, useSeen } from "../lib/motion";
 
 export function Home() {
   return (
     <>
-      <section className="pb-12 md:pb-20" aria-labelledby="home-title">
+      <section className="pb-8 md:pb-12" aria-labelledby="home-title">
         <div className="wrap pt-5 md:pt-10">
           <h1 id="home-title" className="display max-w-4xl">
-            Hi, I'm Oskar. Right now I mostly build{" "}
-            <a href="#/code/finnos" className="link text-blue">
+            Hi, I'm Oskar. I build software in Cologne.
+          </h1>
+          <p className="lead mt-3 text-ink-2">
+            Right now mostly{" "}
+            <a href="#/code/finnos" className="link font-semibold text-blue">
               FinnOS
             </a>
             .
-          </h1>
+          </p>
         </div>
         <div className="wrap mt-3 md:mt-6">
           <CubeField />
         </div>
       </section>
 
+      <Wave className="block" />
       <FinnBand />
       <Projects />
       <PhotoTeaser />
@@ -36,13 +39,9 @@ export function Home() {
 
 function FinnBand() {
   const live = useLive();
-  const [ref, seen] = useSeen<HTMLParagraphElement>(0.6);
-  const t = useProgress(seen, 700);
-  const up = (n: number) => num(Math.round(n * t));
 
   return (
-    <section className="on-dark bg-night text-night-text" aria-labelledby="home-finnos">
-      <div className="h-[3px] bg-blue" />
+    <section className="on-dark mt-6 bg-ink text-paper md:mt-10" aria-labelledby="home-finnos">
       <div className="wrap grid gap-8 py-12 md:py-20 lg:grid-cols-[5fr_7fr] lg:items-center lg:gap-16">
         <div>
           <div className="flex items-center gap-3">
@@ -51,25 +50,19 @@ function FinnBand() {
               FinnOS
             </h2>
           </div>
-          <p className="lead mt-4 text-night-text">A Linux desktop with its own compositor, UI toolkit and apps. I'm one of its core developers.</p>
-          <p ref={ref} className="mt-6 border-t border-night-rule pt-5 text-night-2text tabular-nums">
-            <span className="sr-only">
-              {live.commits} commits, {num(live.added)} lines added and {num(live.removed)} removed.
+          <p className="lead mt-4">A Linux desktop with its own compositor, UI toolkit and apps. I'm one of its core developers.</p>
+          <p className="mt-6 border-t border-white/15 pt-5 text-blue-soft tabular-nums">
+            <span className="title block text-paper">
+              <strong className="font-bold">{num(live.commits)}</strong> <span className="text-[0.7em] font-medium text-blue-soft">commits</span>
             </span>
-            <span aria-hidden="true" className="flex flex-col gap-1">
-              <span className="title text-night-text">
-                <strong className="font-bold">{up(live.commits)}</strong>{" "}
-                <span className="text-[0.7em] font-medium text-night-2text">commits</span>
-              </span>
-              <span className="title">
-                <strong className="font-bold text-plus">+{up(live.added)}</strong> <strong className="font-bold text-minus">−{up(live.removed)}</strong>{" "}
-                <span className="text-[0.7em] font-medium text-night-2text">lines</span>
-              </span>
+            <span className="title block">
+              <strong className="font-bold text-plus">+{num(live.added)}</strong> <strong className="font-bold text-minus">−{num(live.removed)}</strong>{" "}
+              <span className="text-[0.7em] font-medium text-blue-soft">lines</span>
             </span>
             <span className="mt-2 block text-sm">since {formatSince(live.finnSince)}</span>
             {live.last && <span className="block text-sm">Last commit {ago(live.last.date)}, in {finnName(live.last.repo)}.</span>}
           </p>
-          <a href="#/code/finnos" className="pill mt-6 bg-night-text text-night hover:bg-white">
+          <a href="#/code/finnos" className="pill mt-6 bg-paper text-ink hover:bg-pale">
             My work on FinnOS
             <ArrowRight />
           </a>
@@ -84,31 +77,35 @@ function FinnBand() {
               alt="FinnOS desktop with Handshake, a file sharing app, showing nearby devices"
             />
           </div>
-          <figcaption className="mt-2 text-sm text-night-2text">Handshake, file sharing on FinnOS</figcaption>
+          <figcaption className="mt-2 text-sm text-blue-soft">Handshake, file sharing on FinnOS</figcaption>
         </figure>
       </div>
     </section>
   );
 }
 
-const card = "card group flex flex-col rounded-2xl p-5";
+const card = "group flex flex-col rounded-2xl p-5 md:p-6";
 const more = "mt-3 inline-flex items-center gap-1.5 text-[0.95rem] font-semibold";
 
-function FFCard() {
-  const [ref, seen] = useSeen<HTMLAnchorElement>(0.6);
-  const t = useProgress(seen, 1200);
-  const mb = 10240 * Math.pow(200 / 10240, t);
-  const size = mb >= 1000 ? `${(mb / 1024).toFixed(1).replace(/\.0$/, "")} GB` : `${Math.round(mb)} MB`;
-
+/** 10 GB next to 200 MB, both bars to scale. */
+export function Sizes() {
   return (
-    <a ref={ref} href="#/code/fftoolbox" className={`${card} bg-term text-white`}>
+    <div className="tabular-nums" role="img" aria-label="10 gigabytes before, 200 megabytes after">
+      <p className="text-[0.95rem] font-semibold">10 GB</p>
+      <div className="mt-1.5 h-4 rounded-sm bg-blue-soft" />
+      <p className="mt-4 text-[0.95rem] font-semibold">200 MB</p>
+      <div className="mt-1.5 h-4 w-[2%] rounded-sm bg-paper" />
+    </div>
+  );
+}
+
+function FFCard() {
+  return (
+    <a href="#/code/fftoolbox" className={`${card} on-blue bg-blue text-white`}>
       <h3 className="subtitle">FFToolbox</h3>
-      <p className="mt-1.5 text-term-2">10 GB in. 200 MB out.</p>
-      <div className="mt-auto pt-6" aria-hidden="true">
-        <p className="text-[2rem] leading-none font-semibold text-term-text tabular-nums">{size}</p>
-        <div className="mt-3 h-1 overflow-hidden rounded-full bg-white/10">
-          <div className="h-full rounded-full bg-term-cyan" style={{ width: `${t * 100}%` }} />
-        </div>
+      <p className="mt-1.5">Video files, fifty times smaller.</p>
+      <div className="mt-auto pt-6">
+        <Sizes />
       </div>
       <span className={`${more} mt-5`}>
         About FFToolbox <ArrowRight />
@@ -120,6 +117,7 @@ function FFCard() {
 function Projects() {
   return (
     <section className="wrap section" aria-labelledby="home-projects">
+      <Half className="text-blue" />
       <h2 id="home-projects" className="title">
         More things I made
       </h2>
@@ -137,9 +135,9 @@ function Projects() {
           </div>
         </a>
 
-        <a href="#/code/procam" className={`${card} bg-cam text-white`}>
+        <a href="#/code/procam" className={`${card} on-dark bg-ink text-white`}>
           <h3 className="subtitle">ProCam</h3>
-          <p className="mt-1.5 text-cam-2">RAW video on Android.</p>
+          <p className="mt-1.5 text-blue-soft">RAW video on Android.</p>
           <span className={more}>
             About ProCam <ArrowRight />
           </span>
@@ -150,9 +148,9 @@ function Projects() {
 
         <FFCard />
 
-        <a href="#/code/zockbox" className={`${card} bg-zock text-ink sm:col-span-2`}>
+        <a href="#/code/zockbox" className={`${card} bg-pale text-ink sm:col-span-2`}>
           <h3 className="subtitle">Zockbox</h3>
-          <p className="mt-1.5 text-zock-2">Party games in the browser. Join with a code.</p>
+          <p className="mt-1.5 text-ink-2">Party games in the browser. Join with a code.</p>
           <div className="mt-5 grid grid-cols-2 gap-2 md:grid-cols-4 md:gap-3">
             {[0, 1, 2, 3].map((i) => (
               <Img key={i} className="rounded-lg" src={shot(`zockbox-${i}`)} width={640} height={362} alt="" />
@@ -168,6 +166,7 @@ function PhotoTeaser() {
   return (
     <section className="border-t border-rule" aria-labelledby="home-photo">
       <div className="wrap section">
+        <Half className="text-blue" />
         <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-1">
           <h2 id="home-photo" className="title">
             Photography
@@ -177,16 +176,17 @@ function PhotoTeaser() {
           </a>
         </div>
         <p className="mt-4 flex items-center gap-4 text-ink-2">
-          <Medal className="h-20" />
-          Third place for self-portraits, junge Welt photo competition 2026.
+          <Award className="h-16" />
+          Third place for self-portraits, junge Welt 2026.
         </p>
-        <div className="mt-5 grid items-start gap-8 sm:grid-cols-3 sm:gap-4">
+        <div className="mt-5 flex flex-col gap-8 sm:flex-row sm:gap-4">
+          {/* one height in a row: each picture takes width by its aspect ratio */}
           {selfPortraits.photos.map((p, i) => (
-            <a key={p.file} href="#/photo" className="tr-host block min-w-0">
+            <a key={p.file} href="#/photo" className="tr-host block min-w-0 sm:basis-0" style={{ flexGrow: p.w / p.h }}>
               <span className="block overflow-hidden rounded-xl bg-surface">
                 <Img src={photo(p.file)} width={p.w} height={p.h} alt={p.alt} />
               </span>
-              <span className="mt-2 flex gap-2 text-[0.9375rem] leading-snug font-semibold whitespace-nowrap">
+              <span className="mt-2 flex gap-2 text-[0.9375rem] leading-snug font-semibold">
                 <span className="font-medium text-ink-2 tabular-nums">
                   {i + 1}/{selfPortraits.photos.length}
                 </span>
@@ -205,9 +205,9 @@ function SchoolTeaser() {
   return (
     <section className="wrap pb-12 md:pb-20" aria-label="School projects">
       <div className="grid gap-4 md:grid-cols-2">
-        <a href="#/school" className="card group flex flex-col rounded-2xl bg-vox p-5 text-white">
+        <a href="#/school" className="group flex flex-col rounded-2xl bg-vox p-5 text-white md:p-6">
           <img className="h-7 w-auto self-start" src={shot("vox-logo")} width={620} height={122} alt="Vox Icari" loading="lazy" />
-          <p className="mt-4 text-[1.0625rem] leading-snug font-semibold">My school newspaper. I started it and run it.</p>
+          <p className="mt-4 text-[1.0625rem] leading-snug font-semibold">My school newspaper. I founded it and run it.</p>
           {latest && (
             <p className="mt-1.5 text-[0.95rem] leading-snug text-vox-2">
               Latest: <span lang="de">{latest.title}</span>
@@ -217,7 +217,7 @@ function SchoolTeaser() {
             About the paper <ArrowRight />
           </span>
         </a>
-        <a href="#/school/nachhilfe" className="card tr-host group flex flex-col rounded-2xl bg-nach p-5 text-nach-ink">
+        <a href="#/school/nachhilfe" className="tr-host group flex flex-col rounded-2xl bg-nach p-5 text-nach-ink md:p-6">
           <p className="text-[1.1875rem] leading-snug font-extrabold">
             <Tr de="Nachhilfebörse" en="Tutoring exchange" hosted />
           </p>

@@ -62,7 +62,7 @@ export function ContributionGrid() {
         >
           <span
             aria-hidden="true"
-            className="absolute top-1 bottom-1 left-1 w-[calc(50%-0.25rem)] rounded-full bg-blue shadow-[0_6px_16px_-8px_rgb(68_98_255/0.8)] transition-transform duration-[250ms] ease-[cubic-bezier(0.22,1,0.36,1)]"
+            className="absolute top-1 bottom-1 left-1 w-[calc(50%-0.25rem)] rounded-full bg-blue transition-transform duration-[250ms] ease-[cubic-bezier(0.22,1,0.36,1)]"
             style={{ transform: finnOnly ? "translateX(100%)" : "none" }}
           />
           {[false, true].map((v) => (

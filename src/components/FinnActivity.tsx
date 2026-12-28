@@ -13,9 +13,10 @@ export function Lines({ added, removed, className }: { added: number; removed: n
   );
 }
 
-const SHADES = ["#4462FF", "#7C92FF", "#A3B2FF", "#C3CCFF", "#DDE3FF", "#F0F2FF"];
-const GREENS = ["#4ADE80", "#5FE391", "#74E8A1", "#89ECB1", "#9EF0C0", "#B3F4CF"];
-const REDS = ["#FF7D7D", "#FF8E8E", "#FF9E9E", "#FFAEAE", "#FFBEBE", "#FFCECE"];
+const SHADES = ["#4462FF", "#7D90FF", "#B5C0FF", "#CCD4FF", "#E4E8FF", "#FBFCFF"];
+/* added lines in blue, removed lines in grey */
+const ADDED = ["#B5C0FF", "#BEC8FF", "#C7CFFF", "#D0D7FF", "#D9DEFF", "#E4E8FF"];
+const REMOVED = ["#5A5D68", "#636672", "#6C707B", "#757985", "#7E828E", "#878B98"];
 
 /** All my FinnOS work in two bars: commits above, changed lines below. Slide over them to look at one repository. */
 export function FinnActivity() {
@@ -63,10 +64,10 @@ export function FinnActivity() {
     <div>
       <p className="flex flex-col gap-x-8 gap-y-0.5 tabular-nums sm:flex-row sm:items-baseline sm:justify-between">
         <span className="title">
-          {num(commits)} <span className="text-night-2text">{commits === 1 ? "commit" : "commits"}</span>
+          {num(commits)} <span className="text-blue-soft">{commits === 1 ? "commit" : "commits"}</span>
         </span>
         <span className="title">
-          <Lines added={added} removed={removed} /> <span className="text-night-2text">lines</span>
+          <Lines added={added} removed={removed} /> <span className="text-blue-soft">lines</span>
         </span>
       </p>
 
@@ -86,7 +87,7 @@ export function FinnActivity() {
               data-on={picked === i || undefined}
               onFocus={(e) => e.currentTarget.matches(":focus-visible") && setPicked(i)}
               onBlur={() => setPicked(null)}
-              className={cn("bar-part min-w-3 text-left text-[0.8125rem] leading-[2.75rem] font-semibold sm:text-sm", i === 0 ? "text-white" : "text-night")}
+              className={cn("bar-part min-w-3 text-left text-[0.8125rem] leading-[2.75rem] font-semibold sm:text-sm", i === 0 ? "text-white" : "text-ink")}
               style={{ flex: `${p.commits} 1 0%`, backgroundColor: SHADES[i] }}
               aria-label={`${p.name}: ${p.commits} commits, ${num(p.added)} lines added, ${num(p.removed)} removed`}
             >
@@ -99,23 +100,21 @@ export function FinnActivity() {
           ))}
         </div>
         <div className="mt-px flex h-6 gap-[3px] overflow-hidden rounded-b-xl" aria-hidden="true">
-          {changed("added", GREENS)}
-          {changed("removed", REDS)}
+          {changed("added", ADDED)}
+          {changed("removed", REMOVED)}
         </div>
       </div>
 
-      <p className="mt-3 flex min-h-[1.5em] flex-wrap items-center gap-x-3 gap-y-1 text-[0.95rem] text-night-2text" aria-live="polite">
+      <p className="mt-3 flex min-h-[1.5em] flex-wrap items-center gap-x-3 gap-y-1 text-[0.95rem] text-blue-soft" aria-live="polite">
         {picked !== null ? (
           <>
-            <strong className="font-semibold text-night-text">{parts[picked].name}</strong>
+            <strong className="font-semibold text-paper">{parts[picked].name}</strong>
             {parts[picked].what && `, ${parts[picked].what}`}
           </>
         ) : (
           <>
             <span>{live.last && `Last commit ${ago(live.last.date)}, in ${finnName(live.last.repo)}.`}</span>
-            <span className="text-sm text-night-2text">
-              {live.checked ? "Checked just now" : `Snapshot ${ago(live.generatedAt)}`}
-            </span>
+            {!live.checked && <span className="text-sm">Snapshot {ago(live.generatedAt)}</span>}
           </>
         )}
       </p>
