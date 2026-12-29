@@ -412,17 +412,25 @@
     will-change: transform;
   }
 
-  /* Project index on the code page: sticks under the header, never over the text */
+  /* Project index on the code page: continues the header and fades out downwards */
   .project-nav {
     position: sticky;
     top: 3.5rem;
     z-index: 40;
-    background: rgba(251, 252, 255, 0.86);
+  }
+  .project-nav::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    /* same glass as the header at the top edge, almost nothing at the bottom */
+    background: rgba(251, 252, 255, 0.72);
     -webkit-backdrop-filter: blur(18px) saturate(180%);
     backdrop-filter: blur(18px) saturate(180%);
-    border-bottom: 1px solid var(--rule);
+    -webkit-mask-image: linear-gradient(to bottom, #000, rgb(0 0 0 / 0.7) 60%, transparent);
+    mask-image: linear-gradient(to bottom, #000, rgb(0 0 0 / 0.7) 60%, transparent);
   }
-  /* one line under both bars, not two */
+  /* no line between or under the two bars */
   #root:has(.project-nav) .site-header {
     border-bottom-color: transparent;
   }
@@ -434,8 +442,8 @@
     padding-block: 0.5rem 0.625rem;
   }
   @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-    .project-nav {
-      background: rgba(251, 252, 255, 0.96);
+    .project-nav::before {
+      background: rgba(251, 252, 255, 0.95);
     }
   }
 
