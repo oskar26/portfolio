@@ -189,46 +189,33 @@ function ProCam() {
 }
 
 function Zockbox() {
-  const games: [string, string][] = [
-    ["Mach's Meme", "Same template for everyone, funniest caption wins."],
-    ["Wikirennen", "Race from one Wikipedia article to another by links only."],
-    ["Kritzel-Duell", "One person draws, everyone else guesses."],
-    ["Krakelpost", "Telephone with drawings: sentence, picture, sentence."],
-  ];
+  const games = ["Mach's Meme", "Wikirennen", "Kritzel-Duell", "Krakelpost"];
   return (
     <section id="zockbox" className="bg-pale" aria-labelledby="zock-title">
-      <div className="wrap section">
-        <div className="grid gap-6 lg:grid-cols-[5fr_7fr] lg:gap-14">
-          <div>
-            <Half className="text-blue" />
-            <h2 id="zock-title" className="title">
-              Zockbox
-            </h2>
-          </div>
-          <div>
-            <p className="lead">
-              Free party games in the browser. Open a lobby, send your friends the four-letter code and play. No account, no download,
-              and the statistics stay on your own device.
-            </p>
-            <p className="mt-3 text-sm font-semibold text-ink-2">JavaScript · WebRTC · installable as an app</p>
-            <div className="mt-5 flex flex-wrap gap-3">
-              <Out href={links.zockboxSite} className="bg-ink text-white hover:bg-blue">
-                Play now
-              </Out>
-              <Out href={links.zockbox} className="border border-ink/20 hover:border-ink">
-                GitHub
-              </Out>
-            </div>
+      <div className="wrap section grid gap-8 lg:grid-cols-[5fr_7fr] lg:items-center lg:gap-14">
+        <div>
+          <Half className="text-blue" />
+          <h2 id="zock-title" className="title">
+            Zockbox
+          </h2>
+          <p className="lead mt-4">
+            Free party games in the browser. Open a lobby, send your friends the four-letter code and play. No account, no download,
+            and the statistics stay on your own device.
+          </p>
+          <p className="mt-3 text-sm font-semibold text-ink-2">JavaScript · WebRTC · installable as an app</p>
+          <div className="mt-5 flex flex-wrap gap-3">
+            <Out href={links.zockboxSite} className="bg-ink text-white hover:bg-blue">
+              Play now
+            </Out>
+            <Out href={links.zockbox} className="border border-ink/20 hover:border-ink">
+              GitHub
+            </Out>
           </div>
         </div>
-        <ul className="mt-8 grid gap-x-4 gap-y-6 sm:grid-cols-2 lg:grid-cols-4">
-          {games.map(([name, text], i) => (
+        <ul className="grid w-full max-w-md grid-cols-2 gap-2 justify-self-center md:gap-3 lg:justify-self-end">
+          {games.map((name, i) => (
             <li key={name}>
-              <img className="shot" src={shot(`zockbox-${i}`)} width={640} height={362} alt="" loading="lazy" />
-              <h3 className="subtitle mt-2.5" lang="de">
-                {name}
-              </h3>
-              <p className="mt-1 text-[0.95rem] leading-snug text-ink-2">{text}</p>
+              <img className="shot rounded-lg!" src={shot(`zockbox-${i}`)} width={640} height={362} alt={name} loading="lazy" />
             </li>
           ))}
         </ul>
