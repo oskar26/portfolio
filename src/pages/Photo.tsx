@@ -2,7 +2,8 @@ import { useEffect, useRef, useState } from "react";
 import { Img } from "../components/Img";
 import { Lightbox, type LightItem } from "../components/Lightbox";
 import { ArrowRight } from "../components/Icons";
-import { Award, Half } from "../components/Logo";
+import { Half } from "../components/Logo";
+import { Medal } from "../components/Medal";
 import { Tr } from "../components/Tr";
 import { allPhotos, otherSeries, photo, selfPortraits, shot, type Photo, type Series } from "../data/content";
 
@@ -96,7 +97,7 @@ export function PhotoPage() {
 
       <section className="wrap mt-8 md:mt-14" aria-labelledby="award-title">
         <div className="mb-6 flex items-center gap-5 md:gap-6">
-          <Award className="h-24 md:h-28" />
+          <Medal className="h-28 md:h-32" />
           <div>
             <h2 id="award-title" className="title">
               <Tr de={selfPortraits.de} en={selfPortraits.en} />

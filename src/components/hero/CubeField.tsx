@@ -173,7 +173,7 @@ export function CubeField() {
       <div className="relative">
         <div
           ref={stage}
-          className="relative h-[268px] w-full cursor-grab touch-pan-y select-none active:cursor-grabbing sm:h-[clamp(360px,52svh,560px)]"
+          className="relative h-[clamp(190px,calc(100svh-28rem),250px)] w-full cursor-grab touch-pan-y select-none active:cursor-grabbing sm:h-[clamp(220px,calc(100svh-27rem),420px)]"
           role="img"
           aria-label={`Cubes built from ${live.contributions} contributions, arranged as: ${LABELS[active]}. Drag sideways to turn them, press and hold to collect them.`}
           onPointerDown={() => (auto.current = false)}

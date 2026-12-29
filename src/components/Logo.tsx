@@ -44,21 +44,6 @@ export function Half({ className }: { className?: string }) {
   );
 }
 
-/** Third place: the O with a 3 inside. Flat, no medal. */
-export function Award({ className }: { className?: string }) {
-  return (
-    <span className={cn("inline-block shrink-0", className)}>
-      <svg viewBox="216 116 1500 1700" className="h-full w-auto" role="img" aria-label="Third place">
-        <path d={HALF} fill="#4462FF" transform="translate(0 -32)" />
-        <path d={HALF} fill="#121318" transform={`translate(0 32) ${FLIP}`} />
-        <text x="966" y="1190" textAnchor="middle" fontFamily="Allo, system-ui, sans-serif" fontSize="640" fontWeight="750" fill="#121318">
-          3
-        </text>
-      </svg>
-    </span>
-  );
-}
-
 /** Half rings, up and down in turn: the one pattern of this site. */
 export function Wave({ className }: { className?: string }) {
   return (

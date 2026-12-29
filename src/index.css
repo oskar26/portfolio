@@ -499,6 +499,19 @@
     }
   }
 
+  /* ---------- medal: pivots at the top of the ribbon, the disc again at its ring ---------- */
+  .medal-hang {
+    transform-origin: 36px 2px;
+  }
+  .medal-disc {
+    transform-origin: 36px 43px;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .medal:not([data-in]) .medal-drop {
+      opacity: 0;
+    }
+  }
+
   .pill {
     display: inline-flex;
     align-items: center;

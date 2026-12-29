@@ -2,7 +2,8 @@ import { CubeField } from "../components/hero/CubeField";
 import { ArrowRight } from "../components/Icons";
 import { Img } from "../components/Img";
 import { Tr } from "../components/Tr";
-import { Award, Half, Wave } from "../components/Logo";
+import { Half, Wave } from "../components/Logo";
+import { Medal } from "../components/Medal";
 import { icon, photo, selfPortraits, shot } from "../data/content";
 import { ago, formatSince, num } from "../lib/format";
 import { finnName, useLive } from "../lib/live";
@@ -11,7 +12,7 @@ export function Home() {
   return (
     <>
       <section className="pb-8 md:pb-12" aria-labelledby="home-title">
-        <div className="wrap pt-5 md:pt-10">
+        <div className="wrap pt-5 md:pt-8">
           <h1 id="home-title" className="display max-w-4xl">
             Hi, I'm Oskar. I build software in Cologne.
           </h1>
@@ -23,7 +24,7 @@ export function Home() {
             .
           </p>
         </div>
-        <div className="wrap mt-3 md:mt-6">
+        <div className="wrap mt-3 md:mt-5">
           <CubeField />
         </div>
       </section>
@@ -176,7 +177,7 @@ function PhotoTeaser() {
           </a>
         </div>
         <p className="mt-4 flex items-center gap-4 text-ink-2">
-          <Award className="h-16" />
+          <Medal className="h-20" />
           Third place for self-portraits, junge Welt 2026.
         </p>
         <div className="mt-5 flex flex-col gap-8 sm:flex-row sm:gap-4">
