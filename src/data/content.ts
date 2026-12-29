@@ -8,6 +8,7 @@ export const photo = (name: string) => photoFiles[`../assets/photos/${name}.webp
 export const shot = (name: string) => shotFiles[`../assets/shots/${name}.webp`];
 
 export const links = {
+  email: "oh.26.email@gmail.com",
   github: "https://github.com/oskar26",
   x: "https://x.com/OskarOh2",
   finnos: "https://github.com/Finn-Technologies/FinnOS",

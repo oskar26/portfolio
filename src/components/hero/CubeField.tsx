@@ -3,7 +3,8 @@ import { formatDay } from "../../lib/format";
 import { finnName, useLive } from "../../lib/live";
 import { reducedMotion } from "../../lib/motion";
 import { cn } from "../../utils/cn";
-import { MODES, createScene, type Picked } from "./scene";
+import { MODES, type Picked } from "./modes";
+import type { createScene } from "./scene";
 
 const LABELS = ["Name", "Year", "FinnOS", "Camera", "Paper"];
 const LAST = MODES.length - 1;
@@ -80,18 +81,18 @@ export function CubeField() {
   useEffect(() => {
     let gone = false;
     const sync = () => scene.current?.setActive(visible.current && !document.hidden);
-    // Month names are drawn with Allo, so wait for the font
-    document.fonts.load('600 52px "Allo"').finally(() => {
-      if (gone || !stage.current) return;
-      try {
+    // The 3D code is its own file, so the page shows before it has arrived.
+    // Month names are drawn with Allo, so wait for the font too.
+    const font = document.fonts.load('600 52px "Allo"').catch(() => []);
+    Promise.all([import("./scene"), font])
+      .then(([{ createScene }]) => {
+        if (gone || !stage.current) return;
         scene.current = createScene(stage.current, data.current.days, (i) => finnName(data.current.finnRepos[i]?.id ?? "FinnOS"), { onDay: setDay, onPick: setPick });
         const { lo, hi, f } = roll.current;
         scene.current.blend(MODES[lo], MODES[hi], f);
         sync();
-      } catch (error) {
-        setFailed(true);
-      }
-    });
+      })
+      .catch(() => setFailed(true));
     const seen = new IntersectionObserver(([e]) => {
       visible.current = e.isIntersecting;
       sync();
@@ -202,8 +203,8 @@ export function CubeField() {
         )}
       </div>
 
-      <div className="mt-2 flex flex-col gap-3 md:flex-row-reverse md:items-end md:justify-between md:gap-10">
-        <div className="switch md:w-[30rem]" role="radiogroup" aria-label="Arrange the cubes" onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up} onKeyDown={keys}>
+      <div className="mt-2 flex flex-col items-center gap-2">
+        <div className="switch w-full max-w-[30rem]" role="radiogroup" aria-label="Arrange the cubes" onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up} onKeyDown={keys}>
           <div ref={track} className="switch-track" aria-hidden="true">
             <div ref={roller} className="switch-cube" />
           </div>
@@ -223,7 +224,7 @@ export function CubeField() {
             ))}
           </div>
         </div>
-        <p className="text-sm text-ink-2 tabular-nums md:pb-3">
+        <p className="text-center text-sm text-ink-2 tabular-nums">
           {live.contributions} contributions {live.period}. Blue is FinnOS.
         </p>
       </div>

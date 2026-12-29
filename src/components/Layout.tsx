@@ -8,7 +8,7 @@ import { Logo, Mark } from "./Logo";
 
 const nav: { page: Page; label: string }[] = [
   { page: "code", label: "Code" },
-  { page: "photo", label: "Photo & Film" },
+  { page: "photo", label: "Photography" },
   { page: "school", label: "School" },
 ];
 
@@ -106,8 +106,8 @@ export function Footer() {
         <div>
           <p className="huge">Say hi.</p>
           <p className="mt-3 text-[1.0625rem]">
-            <a className="link font-semibold" href={links.x} target="_blank" rel="noreferrer">
-              Message me on X
+            <a className="link font-semibold" href={`mailto:${links.email}`}>
+              {links.email}
             </a>
           </p>
           <Social className="-ml-2.5 mt-3" tone={social} />
@@ -121,6 +121,9 @@ export function Footer() {
             </a>
             .
           </span>
+          <a className="link mt-3 inline-block" href="#/privacy">
+            Privacy
+          </a>
         </p>
       </div>
     </footer>

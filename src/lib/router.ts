@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
 
-export type Page = "" | "code" | "photo" | "school";
+export type Page = "" | "code" | "photo" | "school" | "privacy";
 export type Route = { page: Page; anchor?: string; key: number };
 
-const pages: Page[] = ["", "code", "photo", "school"];
+const pages: Page[] = ["", "code", "photo", "school", "privacy"];
 
 function parse(key: number): Route {
   const [first = "", anchor] = window.location.hash.replace(/^#\/?/, "").split("/");
@@ -11,7 +11,7 @@ function parse(key: number): Route {
   return { page, anchor, key };
 }
 
-/** Hash routing so the single built HTML file works from anywhere. */
+/** Hash routing, so the built site works from any folder without server rules. */
 export function useRoute(): Route {
   const [route, setRoute] = useState<Route>(() => parse(0));
 

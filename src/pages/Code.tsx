@@ -5,7 +5,6 @@ import { ProjectNav } from "../components/ProjectNav";
 import { ArrowOut, GitHubIcon } from "../components/Icons";
 import { Img } from "../components/Img";
 import { Half } from "../components/Logo";
-import { Sizes } from "./Home";
 import { Lightbox, type LightItem } from "../components/Lightbox";
 import { hiddenRepos, links, repoNames, repoNotes, shot } from "../data/content";
 import { ago } from "../lib/format";
@@ -50,13 +49,13 @@ function FinnOS() {
   const [open, setOpen] = useState<number | null>(null);
   const [origin, setOrigin] = useState<DOMRect | null>(null);
   const out = (href: string, name: string) => (
-    <a className="link font-semibold text-paper" href={href} target="_blank" rel="noreferrer">
+    <a className="link font-semibold text-ink" href={href} target="_blank" rel="noreferrer">
       {name}
     </a>
   );
 
   return (
-    <section id="finnos" className="on-dark bg-ink text-paper" aria-labelledby="finnos-title">
+    <section id="finnos" aria-labelledby="finnos-title">
       <div className="wrap section">
         <div className="grid gap-4 lg:grid-cols-[5fr_7fr] lg:gap-14">
           <div>
@@ -71,11 +70,11 @@ function FinnOS() {
               focus right now.
             </p>
             <div className="mt-5 flex flex-wrap gap-3">
-              <Out href={links.finnos} className="bg-paper text-ink hover:bg-pale">
+              <Out href={links.finnos} className="bg-ink text-white hover:bg-blue">
                 <GitHubIcon className="size-4" />
                 FinnOS on GitHub
               </Out>
-              <Out href={links.finnOrg} className="border border-white/25 hover:border-white">
+              <Out href={links.finnOrg} className="border border-ink/20 hover:border-ink">
                 Finn Technologies
               </Out>
             </div>
@@ -89,7 +88,7 @@ function FinnOS() {
         <div className="mt-12 md:mt-16">
           <div className="grid gap-3 lg:grid-cols-[5fr_7fr] lg:gap-14">
             <h3 className="subtitle">A few things I worked on</h3>
-            <ul className="space-y-1.5 text-blue-soft">
+            <ul className="space-y-1.5 text-ink-2">
               <li>Login, user accounts and Settings</li>
               <li>The terminal and the viewer</li>
               <li>Wi-Fi and firmware for older Macs</li>
@@ -102,7 +101,7 @@ function FinnOS() {
               <figure key={s.src} className="min-w-0">
                 <button
                   type="button"
-                  className="block w-full cursor-zoom-in overflow-hidden rounded-xl"
+                  className="block w-full cursor-zoom-in overflow-hidden rounded-xl border border-rule"
                   aria-label={`Enlarge: ${s.alt}`}
                   onClick={(e) => {
                     setOrigin(e.currentTarget.querySelector("img")!.getBoundingClientRect());
@@ -111,7 +110,7 @@ function FinnOS() {
                 >
                   <Img src={s.src} width={s.w} height={s.h} alt={s.alt} />
                 </button>
-                <figcaption className="mt-2 text-sm text-blue-soft">
+                <figcaption className="mt-2 text-sm text-ink-2">
                   {s.title} · {s.sub}
                 </figcaption>
               </figure>
@@ -165,7 +164,7 @@ function Hain() {
 
 function ProCam() {
   return (
-    <section id="procam" className="on-dark bg-ink text-white" aria-labelledby="procam-title">
+    <section id="procam" aria-labelledby="procam-title">
       <div className="wrap section grid gap-8 lg:grid-cols-[5fr_7fr] lg:items-center lg:gap-14">
         <div>
           <Half className="text-blue" />
@@ -176,8 +175,8 @@ function ProCam() {
             A RAW video camera for Android. It reads the sensor's frames directly, develops them on the GPU and records 10-bit HEVC
             with gyro stabilization and 14 log profiles.
           </p>
-          <p className="mt-3 text-blue-soft">A fork of VidUltra by Pixelgamer4k that I've developed further.</p>
-          <Out href={links.procam} className="mt-6 bg-paper text-ink hover:bg-pale">
+          <p className="mt-3 text-ink-2">A fork of VidUltra by Pixelgamer4k that I've developed further.</p>
+          <Out href={links.procam} className="mt-6 bg-ink text-white hover:bg-blue">
             <GitHubIcon className="size-4" />
             ProCam on GitHub
           </Out>
@@ -191,7 +190,7 @@ function ProCam() {
 function Zockbox() {
   const games = ["Mach's Meme", "Wikirennen", "Kritzel-Duell", "Krakelpost"];
   return (
-    <section id="zockbox" className="bg-pale" aria-labelledby="zock-title">
+    <section id="zockbox" className="border-t border-rule" aria-labelledby="zock-title">
       <div className="wrap section grid gap-8 lg:grid-cols-[5fr_7fr] lg:items-center lg:gap-14">
         <div>
           <Half className="text-blue" />
@@ -226,34 +225,35 @@ function Zockbox() {
 
 function FFToolbox() {
   return (
-    <section id="fftoolbox" className="on-dark on-blue bg-blue text-white" aria-labelledby="ff-title">
+    <section id="fftoolbox" className="border-t border-rule" aria-labelledby="ff-title">
       <div className="wrap section grid gap-10 lg:grid-cols-[5fr_7fr] lg:items-center lg:gap-14">
         <div>
-          <Half />
+          <Half className="text-blue" />
           <h2 id="ff-title" className="title">
             FFToolbox
           </h2>
           <p className="lead mt-4">
-            DaVinci Resolve exported a three minute 4K clip as a 10 GB ProRes file. FFToolbox turns it into about 200 MB of H.264
-            that I can actually send.
+            DaVinci Resolve gave me a huge ProRes file for a short 4K clip. FFToolbox turns it into H.264 that I can actually send.
           </p>
-          <p className="mt-3">
+          <p className="mt-3 text-ink-2">
             Pick a file, pick a preset. It detects hardware encoders, can aim for an exact file size in two passes and never
             overwrites anything.
           </p>
-          <p className="mt-4 text-sm font-semibold">Python · FFmpeg · Rich · MIT</p>
-          <Out href={links.fftoolbox} className="mt-6 bg-paper text-blue hover:bg-pale">
+          <p className="mt-4 text-sm font-semibold text-ink-2">Python · FFmpeg · Rich · MIT</p>
+          <Out href={links.fftoolbox} className="mt-6 bg-ink text-white hover:bg-blue">
             <GitHubIcon className="size-4" />
             FFToolbox on GitHub
           </Out>
         </div>
         <div>
-          <p className="huge" aria-hidden="true">
-            10 GB <span className="text-blue-soft">→</span> 200 MB
+          <p className="huge">
+            10 GB{" "}
+            <span className="text-blue" aria-hidden="true">
+              →
+            </span>
+            <span className="sr-only">to</span> 200 MB
           </p>
-          <div className="mt-8">
-            <Sizes />
-          </div>
+          <p className="mt-3 text-ink-2">A three minute 4K clip, before and after.</p>
         </div>
       </div>
     </section>
@@ -266,7 +266,7 @@ function GitHubProfile() {
     .sort((a, b) => (b.pushed ?? "").localeCompare(a.pushed ?? ""));
 
   return (
-    <section id="github" aria-labelledby="github-title">
+    <section id="github" className="border-t border-rule" aria-labelledby="github-title">
       <div className="wrap section">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-4">

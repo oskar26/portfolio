@@ -1,10 +1,10 @@
 @import "tailwindcss";
 
-/* Allo by Josh Puckett, SIL OFL 1.1 (see src/assets/fonts/OFL.txt). Latin subset, all axes kept. */
+/* Allo by Josh Puckett, SIL OFL 1.1 (see src/assets/fonts/OFL.txt). Latin subset, axes cut to the range the site uses. */
 @font-face {
   font-family: "Allo";
   src: url("./assets/fonts/AlloVariable-latin.woff2") format("woff2");
-  font-weight: 100 900;
+  font-weight: 400 800;
   font-style: normal;
   font-display: block;
 }
@@ -462,25 +462,6 @@
     }
   }
 
-  /* ---------- FinnOS bars ---------- */
-  .bar-part {
-    position: relative;
-    display: flex;
-    flex-wrap: wrap;
-    height: 100%;
-    overflow: hidden;
-    border: 0;
-    padding: 0;
-    transition: opacity 200ms ease;
-  }
-  .bars[data-picked] .bar-part:not([data-on]) {
-    opacity: 0.28;
-  }
-  .bar-part:focus-visible {
-    outline-offset: -3px;
-    outline-color: var(--ink);
-  }
-
   @media (prefers-reduced-motion: reduce) {
     .pill:active,
     .press:active,
@@ -493,8 +474,7 @@
     .fade,
     .link,
     .site-header,
-    .project-nav,
-    .bar-part {
+    .project-nav {
       transition: none;
     }
   }

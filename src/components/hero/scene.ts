@@ -3,9 +3,7 @@ import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeom
 import type { Day } from "../../lib/live";
 import { cameraLayout, finnosLayout, nameLayout, paperLayout, yearLayout, type Cube, type Layout } from "./layouts";
 
-export const MODES = ["name", "year", "finnos", "camera", "paper"] as const;
-export type Mode = (typeof MODES)[number];
-export type Picked = { date: string; repo: string | null; x: number; y: number };
+import { MODES, type Mode, type Picked } from "./modes";
 type Events = { onDay: (day: number | null) => void; onPick: (p: Picked | null) => void };
 
 type Item = Cube & { date: string; repo: string | null };

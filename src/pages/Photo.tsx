@@ -1,11 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 import { Img } from "../components/Img";
 import { Lightbox, type LightItem } from "../components/Lightbox";
-import { ArrowRight } from "../components/Icons";
 import { Half } from "../components/Logo";
 import { Medal } from "../components/Medal";
 import { Tr } from "../components/Tr";
-import { allPhotos, otherSeries, photo, selfPortraits, shot, type Photo, type Series } from "../data/content";
+import { allPhotos, otherSeries, photo, selfPortraits, type Photo, type Series } from "../data/content";
 
 const GAP = 16;
 
@@ -89,9 +88,9 @@ export function PhotoPage() {
     );
 
   return (
-    <>
+    <div className="pb-14 md:pb-24">
       <div className="wrap pt-6 md:pt-12" ref={ref}>
-        <h1 className="display">Photo &amp; Film</h1>
+        <h1 className="display">Photography</h1>
         <p className="lead mt-2 text-ink-2">People, protests and everyday life in Cologne.</p>
       </div>
 
@@ -119,28 +118,7 @@ export function PhotoPage() {
         </section>
       ))}
 
-      <section className="on-dark mt-12 bg-ink text-white md:mt-20" aria-labelledby="film-title">
-        <div className="wrap section grid gap-6 md:grid-cols-[5fr_7fr] md:items-center md:gap-12">
-          <div>
-            <Half className="text-blue" />
-            <h2 id="film-title" className="title">
-              Film
-            </h2>
-            <p className="mt-2 text-blue-soft">I build my own tools for it.</p>
-            <div className="mt-5 flex flex-wrap gap-3">
-              <a href="#/code/procam" className="pill bg-paper text-ink hover:bg-pale">
-                ProCam <ArrowRight />
-              </a>
-              <a href="#/code/fftoolbox" className="pill border border-white/25 hover:border-white">
-                FFToolbox <ArrowRight />
-              </a>
-            </div>
-          </div>
-          <Img className="rounded-2xl" src={shot("procam")} width={1400} height={636} alt="ProCam viewfinder" />
-        </div>
-      </section>
-
       <Lightbox items={items} index={open} origin={origin} onChange={setOpen} />
-    </>
+    </div>
   );
 }
