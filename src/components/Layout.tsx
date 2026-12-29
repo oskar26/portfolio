@@ -113,11 +113,14 @@ export function Footer() {
           <Social className="-ml-2.5 mt-3" tone={social} />
         </div>
         <p className="max-w-[55%] text-sm">
-          Made in Cologne. Set in{" "}
-          <a className="link" href="https://allo.joshpuckett.me/" target="_blank" rel="noreferrer">
-            Allo
-          </a>
-          .
+          Made in Cologne.
+          <span className="block">
+            Set in{" "}
+            <a className="link" href="https://allo.joshpuckett.me/" target="_blank" rel="noreferrer">
+              Allo
+            </a>
+            .
+          </span>
         </p>
       </div>
     </footer>

@@ -45,7 +45,7 @@ function FinnBand() {
       <div className="wrap grid gap-8 py-12 md:py-20 lg:grid-cols-[5fr_7fr] lg:items-center lg:gap-16">
         <div>
           <div className="flex items-center gap-3">
-            <img className="size-9 rounded-[10px] md:size-11 md:rounded-xl" src={icon("finnos.svg")} width={44} height={44} alt="" />
+            <img className="size-8 md:size-10" src={icon("finnos.svg")} width={40} height={40} alt="" />
             <h2 id="home-finnos" className="display">
               FinnOS
             </h2>
