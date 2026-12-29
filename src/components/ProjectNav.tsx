@@ -15,6 +15,8 @@ const projects = [
 export function ProjectNav() {
   const scroller = useRef<HTMLDivElement>(null);
   const [current, setCurrent] = useState(projects[0].id);
+  const nav = useRef<HTMLElement>(null);
+  const [stuck, setStuck] = useState(false);
 
   useEffect(() => {
     const sections = projects.map((p) => document.getElementById(p.id)).filter((el): el is HTMLElement => Boolean(el));
@@ -27,6 +29,8 @@ export function ProjectNav() {
       let now = projects[0].id;
       for (const el of sections) if (el.getBoundingClientRect().top <= line) now = el.id;
       setCurrent(now);
+      // Once the row sits under the header, the header's glass grows down behind it
+      if (nav.current) setStuck(nav.current.getBoundingClientRect().top <= 57);
     };
     const onScroll = () => {
       if (!raf) raf = requestAnimationFrame(check);
@@ -50,7 +54,7 @@ export function ProjectNav() {
   }, [current]);
 
   return (
-    <nav aria-label="Projects" className="project-nav">
+    <nav ref={nav} aria-label="Projects" className="project-nav" data-stuck={stuck || undefined}>
       <div ref={scroller} className="wrap no-bar project-row">
         {projects.map((p) => (
           <a
